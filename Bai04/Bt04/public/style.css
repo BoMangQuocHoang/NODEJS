@@ -10,13 +10,16 @@
   --surface: #ffffff;
   --surface-soft: #f7f8ff;
   --border: #e3e8f3;
+
   --text-main: #17213c;
   --text-muted: #53617d;
   --text-light: #8490a8;
+
   --indigo: #6657e8;
   --blue: #3985f7;
   --emerald: #0daa83;
   --red: #e65368;
+
   --navy: #111c36;
   --purple-light: #eeeaff;
   --blue-light: #eaf2ff;
@@ -148,6 +151,12 @@ main {
   grid-template-columns: 1fr 1.15fr;
   gap: 25px;
   align-items: start;
+}
+
+@media (max-width: 840px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* CARD */
@@ -818,12 +827,6 @@ footer {
 }
 
 /* RESPONSIVE */
-
-@media (max-width: 840px) {
-  .layout-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 @media (max-width: 600px) {
   .navbar {
