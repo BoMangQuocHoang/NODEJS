@@ -11,7 +11,7 @@ html(lang="vi")
         a.brand-wrap(href="/")
           .brand-logo GF
           div
-            .brand-title GradeFlow · Tính điểm học tập
+            .brand-title GradeFlow · Tính điểm học tập (v2.0)
             .brand-sub Express Framework + Pug Template Engine
         .header-pills
           .status-pill
@@ -28,8 +28,8 @@ html(lang="vi")
 
           .preset-bar
             span.preset-label Điền nhanh:
-            button.preset-btn(type="button", onclick="fillSample('Bo Mang Quốc Hoàng', 8, 8.5, 9)") Mẫu Giỏi
-            button.preset-btn(type="button", onclick="fillSample('Nguyễn Văn An', 7, 7.5, 7)") Mẫu Khá
+            button.preset-btn(type="button", onclick="fillSample('Bo Mang Quốc Hoàng', 9, 8.5, 9)") Mẫu Giỏi
+            button.preset-btn(type="button", onclick="fillSample('Nguyễn Văn Toàn', 7, .5, 7)") Mẫu Khá
             button.preset-btn.danger(type="button", onclick="fillSample('Bo Mang Quốc Hoàng', 12, 8.5, 9)") Thử lỗi (>10)
 
           form(action="/calculate", method="post", novalidate)
@@ -209,7 +209,7 @@ html(lang="vi")
               |  ĐTB = (Thường xuyên × 20%) + (Giữa kỳ × 30%) + (Cuối kỳ × 50%)
 
     footer
-      | &copy; 2026 Bo Mang Quốc Hoàng (CĐ-CNTT18B13) · Bài 04: Ứng dụng tính điểm học tập
+      | &copy; 2026 Bo Mang Quốc Hoàng (CĐ-CNTT18B13) · Bài 04: Ứng dụng tính điểm học tập (v2.0)
 
     script.
       function fillSample(name, tx, gk, ck) {
