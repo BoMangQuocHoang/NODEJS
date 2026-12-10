@@ -1,0 +1,9 @@
+extends layout
+
+block content
+  section.card.error-card
+    span.eyebrow.err ERROR MIDDLEWARE
+    .error-code #{status}
+    h1 #{status === 404 ? 'Không tìm thấy trang hoặc tài liệu' : 'Đã xảy ra lỗi hệ thống'}
+    p.subtitle #{message}
+    a.btn.btn-primary(href="/books") Quay về trang quản lý thư viện

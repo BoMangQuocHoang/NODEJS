@@ -1,0 +1,24 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title} | Thư viện Số Express MVC
+    link(rel="stylesheet", href="/style.css")
+  body
+    header
+      nav.navbar
+        a.brand(href="/books")
+          .brand-badge TV
+          div
+            .brand-name Thư viện Số · Library MVC
+            .brand-sub Express Framework + Pug Template Engine
+        .nav-actions
+          a.nav-link(href="/books") Danh sách sách
+          a.btn.btn-primary(href="/books/add") + Thêm sách mới
+
+    main
+      block content
+
+    footer
+      | &copy; 2026 Bo Mang Quốc Hoàng (CĐ-CNTT18B13) · Bài 05: Website Quản lý Thư viện (MVC)

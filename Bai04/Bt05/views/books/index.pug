@@ -1,0 +1,84 @@
+extends ../layout
+
+block content
+  if flashMessage
+    .alert-success #{flashMessage}
+
+  section.kpi-grid
+    .kpi-card
+      .kpi-label Tổng số đầu sách
+      .kpi-value.blue #{stats.totalTitles}
+    .kpi-card
+      .kpi-label Tổng số bản lưu kho
+      .kpi-value.green #{stats.totalCopies}
+    .kpi-card
+      .kpi-label Đầu sách hết hàng
+      .kpi-value.amber #{stats.outOfStock}
+
+  section.card
+    .toolbar-header
+      div
+        span.eyebrow DANH MỤC THƯ VIỆN
+        h1 Quản lý kho sách
+      span.count-pill Hiển thị #{books.length} quyển sách
+
+    form.search-bar(action="/books", method="get")
+      input(
+        type="text",
+        name="q",
+        placeholder="Tìm theo mã, tên sách hoặc tác giả (vd: Node.js, Clean Code, S001)...",
+        value=filters.q
+      )
+      select(name="category")
+        option(value="") -- Tất cả thể loại --
+        each cat in categories
+          option(value=cat, selected=(filters.category === cat)) #{cat}
+      button.btn.btn-primary(type="submit") Tìm kiếm
+      if filters.q || filters.category
+        a.btn.btn-ghost(href="/books") Xóa lọc
+
+    if books.length === 0
+      .empty-state
+        h2 Không tìm thấy quyển sách nào phù hợp
+        p Vui lòng thử lại với từ khóa khác hoặc nhấn "Xóa lọc" để xem toàn bộ danh sách.
+        a.btn.btn-primary(href="/books") Xem tất cả sách
+    else
+      .table-wrap
+        table
+          thead
+            tr
+              th Mã sách
+              th Tên sách
+              th Tác giả
+              th Thể loại
+              th.num-col Năm XB
+              th.num-col Số lượng
+              th Trạng thái
+              th Thao tác
+          tbody
+            each book in books
+              tr
+                td
+                  code.id-badge #{book.id}
+                td
+                  a.book-link(href=`/books/${encodeURIComponent(book.id)}`) #{book.title}
+                td #{book.author}
+                td
+                  span.cat-pill #{book.category}
+                td.num-col #{book.year}
+                td.num-col #{book.quantity}
+                td
+                  if book.quantity > 0
+                    span.stock-pill.in-stock Còn sách
+                  else
+                    span.stock-pill.out-stock Hết sách
+                td
+                  .row-actions
+                    a.btn-sm.btn-info(href=`/books/${encodeURIComponent(book.id)}`) Chi tiết
+                    a.btn-sm.btn-edit(href=`/books/${encodeURIComponent(book.id)}/edit`) Sửa
+                    form(
+                      action=`/books/${encodeURIComponent(book.id)}/delete`,
+                      method="post",
+                      onsubmit=`return confirm('Bạn có chắc muốn xóa quyển sách "${book.title}" không?');`
+                    )
+                      button.btn-sm.btn-delete(type="submit") Xóa

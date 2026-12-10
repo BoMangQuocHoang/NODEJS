@@ -1,0 +1,53 @@
+extends ../layout
+
+block content
+  if flashMessage
+    .alert-success #{flashMessage}
+
+  section.card
+    .detail-header
+      div
+        span.eyebrow CHI TIẾT TÀI LIỆU
+        h1 #{book.title}
+      if book.quantity > 0
+        span.stock-pill.in-stock Còn #{book.quantity} bản
+      else
+        span.stock-pill.out-stock Tạm hết sách
+
+    p.lead #{book.description}
+
+    .table-wrap
+      table.spec-table
+        tbody
+          tr
+            th Mã sách
+            td
+              code.id-badge #{book.id}
+          tr
+            th Tên sách
+            td
+              strong #{book.title}
+          tr
+            th Tác giả
+            td #{book.author}
+          tr
+            th Thể loại
+            td
+              span.cat-pill #{book.category}
+          tr
+            th Năm xuất bản
+            td #{book.year}
+          tr
+            th Số lượng trong kho
+            td
+              strong #{book.quantity} quyển
+
+    .action-bar
+      a.btn.btn-ghost(href="/books") ← Quay lại danh sách
+      a.btn.btn-primary(href=`/books/${encodeURIComponent(book.id)}/edit`) Chỉnh sửa thông tin
+      form(
+        action=`/books/${encodeURIComponent(book.id)}/delete`,
+        method="post",
+        onsubmit=`return confirm('Bạn có chắc muốn xóa quyển sách "${book.title}" không?');`
+      )
+        button.btn.btn-danger(type="submit") Xóa sách
