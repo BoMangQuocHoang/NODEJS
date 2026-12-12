@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Pro | API Documentation</title>
+
+  <style>
+    :root {
+      --bg: #080d19;
+      --panel: #111a2c;
+      --panel2: #172238;
+      --border: #263550;
+      --text: #e8eefb;
+      --muted: #91a1bc;
+      --blue: #60a5fa;
+      --green: #34d399;
+      --orange: #fbbf24;
+      --red: #fb7185;
+      --purple: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .navbar {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 13, 25, .95);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb, #8b5cf6);
+      color: white;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .hero {
+      padding: 75px 7% 55px;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(37,99,235,.20), transparent 45%),
+        radial-gradient(ellipse at 85% 20%, rgba(139,92,246,.16), transparent 40%);
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid rgba(96,165,250,.3);
+      border-radius: 30px;
+      color: var(--blue);
+      background: rgba(37,99,235,.10);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      margin-top: 20px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      color: white;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--panel);
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 0 0 55px;
+    }
+
+    .stat {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: var(--blue);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .section {
+      margin-bottom: 55px;
+    }
+
+    .section-heading {
+      margin-bottom: 22px;
+    }
+
+    .section-heading small {
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+    }
+
+    .section-heading h2 {
+      margin-top: 5px;
+      font-size: 26px;
+    }
+
+    .section-heading p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .overview-card {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .overview-icon {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .overview-card h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .overview-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .base-url {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .base-url small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .base-url code {
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--panel2);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .endpoint-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .endpoint {
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .endpoint-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-wrap: wrap;
+      padding: 17px 20px;
+    }
+
+    .method {
+      min-width: 72px;
+      text-align: center;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .get { background: rgba(52,211,153,.13); color: var(--green); }
+    .post { background: rgba(96,165,250,.13); color: var(--blue); }
+    .put { background: rgba(251,191,36,.13); color: var(--orange); }
+    .delete { background: rgba(251,113,133,.13); color: var(--red); }
+
+    .endpoint-path {
+      color: var(--text);
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .endpoint-desc {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .endpoint-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .endpoint-body p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 15px 0;
+    }
+
+    .code-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 17px 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 17px;
+      background: #080e1b;
+      border: 1px solid #23324b;
+      border-radius: 9px;
+      color: #b9d5ff;
+      font-size: 12px;
+      line-height: 1.7;
+      font-family: Consolas, monospace;
+    }
+
+    .response-ok {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .note {
+      padding: 17px 20px;
+      border: 1px solid rgba(96,165,250,.25);
+      background: rgba(37,99,235,.08);
+      border-radius: 11px;
+      color: #bfdbfe;
+      font-size: 13px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 27px 7%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .container { width: 90%; }
+      .hero { padding: 55px 5% 40px; }
+    }
+
+    @media (max-width: 550px) {
+      .navbar { padding: 0 4%; }
+      .brand { font-size: 14px; }
+      .nav-links a { padding: 8px; font-size: 11px; }
+      .stats { gap: 9px; }
+      .stat { padding: 15px; }
+      .stat strong { font-size: 23px; }
+      .endpoint-desc { width: 100%; margin-left: 85px; }
+      .base-url { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">
+      <div class="logo">TF</div>
+      <div>
+        TaskFlow Pro
+        <small>API Documentation</small>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/">Trang chủ</a>
+      <a href="/api">JSON API</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">DEVELOPER DOCUMENTATION · VERSION 1.0</div>
+
+    <h1>
+      RESTful API<br>
+      <span>Documentation.</span>
+    </h1>
+
+    <p>
+      Tài liệu hướng dẫn sử dụng hệ thống API quản lý công việc cá nhân.
+      Được xây dựng với Node.js, Express.js và MongoDB.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#endpoints" class="btn btn-primary">
+        Khám phá API →
+      </a>
+
+      <a href="/" class="btn btn-secondary">
+        Mở TaskFlow Dashboard
+      </a>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="stats">
+      <div class="stat">
+        <strong>05</strong>
+        <span>REST API Endpoints</span>
+      </div>
+
+      <div class="stat">
+        <strong>04</strong>
+        <span>HTTP Methods</span>
+      </div>
+
+      <div class="stat">
+        <strong>JSON</strong>
+        <span>Data Format</span>
+      </div>
+
+      <div class="stat">
+        <strong>MongoDB</strong>
+        <span>Database</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <small>GETTING STARTED</small>
+        <h2>Tổng quan hệ thống</h2>
+        <p>Các thành phần chính của hệ thống TaskFlow Pro.</p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card">
+          <div class="overview-icon">⚡</div>
+          <h3>Express.js</h3>
+          <p>
+            Xây dựng máy chủ, định tuyến và xử lý các yêu cầu HTTP
+            từ phía người dùng.
+          </p>
+        </article>
+
+        <article class="overview-card">
+          <div class="overview-icon">🍃</div>
+          <h3>MongoDB</h3>
+          <p>
+            Lưu trữ dữ liệu công việc dưới dạng document,
+            hỗ trợ truy vấn và cập nhật dữ liệu.
+          </p>
+        </article>
+
+        <article class="overview-card">
+          <div class="overview-icon">🔗</div>
+          <h3>RESTful API</h3>
+          <p>
+            Cung cấp các endpoint để tạo, đọc, cập nhật,
+            xóa và lọc công việc.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="endpoints">
+      <div class="section-heading">
+        <small>API REFERENCE</small>
+        <h2>Danh sách API Endpoints</h2>
+        <p>Các endpoint được sử dụng trong ứng dụng.</p>
+      </div>
+
+      <div class="base-url">
+        <div>
+          <small>BASE URL</small>
+          <code id="baseUrl">http://localhost:3000</code>
+        </div>
+
+        <button class="copy-btn" data-copy="baseUrl">
+          Sao chép
+        </button>
+      </div>
+
+      <div class="endpoint-list">
+
+        <!-- GET ALL -->
+        <article class="endpoint">
+          <div class="endpoint-head">
+            <span class="method get">GET</span>
+            <code class="endpoint-path">/api/tasks</code>
+            <span class="endpoint-desc">Lấy danh sách công việc</span>
+          </div>
+
+          <div class="endpoint-body">
+            <p>
+              Trả về danh sách công việc từ MongoDB.
+              Có thể kết hợp bộ lọc trạng thái và mức độ ưu tiên.
+            </p>
+
+            <div class="code-heading">Query Parameters</div>
+            <pre>status=pending
+priority=high
+
+Ví dụ:
+GET /api/tasks?status=pending&priority=high</pre>
+
+            <div class="code-heading">Response <span class="response-ok">200 OK</span></div>
+            <pre>{
+  "success": true,
+  "count": 1,
+  "data": [
+    {
+      "_id": "MONGODB_OBJECT_ID",
+      "title": "Hoàn thành bài tập Node.js",
+      "description": "Xây dựng RESTful API",
+      "dueDate": "2026-12-15T00:00:00.000Z",
+      "priority": "high",
+      "status": "pending"
+    }
+  ]
+}</pre>
+          </div>
+        </article>
+
+        <!-- GET DETAIL -->
+        <article class="endpoint">
+          <div class="endpoint-head">
+            <span class="method get">GET</span>
+            <code class="endpoint-path">/api/tasks/:id</code>
+            <span class="endpoint-desc">Xem chi tiết công việc</span>
+          </div>
+
+          <div class="endpoint-body">
+            <p>
+              Tìm kiếm và trả về thông tin của một công việc theo ID MongoDB.
+            </p>
+
+            <div class="code-heading">Request</div>
+            <pre>GET /api/tasks/MONGODB_OBJECT_ID</pre>
+
+            <div class="code-heading">Response <span class="response-ok">200 OK</span></div>
+            <pre>{
+  "success": true,
+  "data": {
+    "_id": "MONGODB_OBJECT_ID",
+    "title": "Hoàn thành bài tập Node.js",
+    "priority": "high",
+    "status": "pending"
+  }
+}</pre>
+          </div>
+        </article>
+
+        <!-- POST -->
+        <article class="endpoint">
+          <div class="endpoint-head">
+            <span class="method post">POST</span>
+            <code class="endpoint-path">/api/tasks</code>
+            <span class="endpoint-desc">Tạo công việc mới</span>
+          </div>
+
+          <div class="endpoint-body">
+            <p>
+              Gửi dữ liệu JSON để tạo một công việc mới trong MongoDB.
+            </p>
+
+            <div class="code-heading">Request Body</div>
+            <pre>{
+  "title": "Hoàn thành bài tập Node.js",
+  "description": "Xây dựng RESTful API",
+  "dueDate": "2026-12-15",
+  "priority": "high",
+  "status": "pending"
+}</pre>
+
+            <div class="code-heading">Response <span class="response-ok">201 Created</span></div>
+            <pre>{
+  "success": true,
+  "message": "Tạo công việc thành công.",
+  "data": {
+    "_id": "MONGODB_OBJECT_ID",
+    "title": "Hoàn thành bài tập Node.js",
+    "priority": "high",
+    "status": "pending"
+  }
+}</pre>
+          </div>
+        </article>
+
+        <!-- PUT -->
+        <article class="endpoint">
+          <div class="endpoint-head">
+            <span class="method put">PUT</span>
+            <code class="endpoint-path">/api/tasks/:id</code>
+            <span class="endpoint-desc">Cập nhật công việc</span>
+          </div>
+
+          <div class="endpoint-body">
+            <p>
+              Cập nhật một hoặc nhiều trường của công việc theo ID.
+              Controller hiện tại hỗ trợ cập nhật từng phần.
+            </p>
+
+            <div class="code-heading">Request Body</div>
+            <pre>{
+  "status": "completed"
+}</pre>
+
+            <div class="code-heading">Response <span class="response-ok">200 OK</span></div>
+            <pre>{
+  "success": true,
+  "message": "Cập nhật công việc thành công.",
+  "data": {
+    "_id": "MONGODB_OBJECT_ID",
+    "title": "Hoàn thành bài tập Node.js",
+    "status": "completed"
+  }
+}</pre>
+          </div>
+        </article>
+
+        <!-- DELETE -->
+        <article class="endpoint">
+          <div class="endpoint-head">
+            <span class="method delete">DELETE</span>
+            <code class="endpoint-path">/api/tasks/:id</code>
+            <span class="endpoint-desc">Xóa công việc</span>
+          </div>
+
+          <div class="endpoint-body">
+            <p>
+              Xóa công việc khỏi MongoDB theo ID.
+            </p>
+
+            <div class="code-heading">Request</div>
+            <pre>DELETE /api/tasks/MONGODB_OBJECT_ID</pre>
+
+            <div class="code-heading">Response <span class="response-ok">200 OK</span></div>
+            <pre>{
+  "success": true,
+  "message": "Xóa công việc thành công.",
+  "data": {
+    "_id": "MONGODB_OBJECT_ID",
+    "title": "Hoàn thành bài tập Node.js"
+  }
+}</pre>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <small>DATA VALIDATION</small>
+        <h2>Quy tắc dữ liệu</h2>
+        <p>Các trường dữ liệu được hỗ trợ bởi hệ thống.</p>
+      </div>
+
+      <div class="overview-card" style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead>
+            <tr style="text-align:left; color:#60a5fa;">
+              <th style="padding:12px;">Trường</th>
+              <th style="padding:12px;">Kiểu dữ liệu</th>
+              <th style="padding:12px;">Quy định</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td style="padding:12px; border-top:1px solid #263550;">title</td>
+              <td style="padding:12px; border-top:1px solid #263550;">String</td>
+              <td style="padding:12px; border-top:1px solid #263550;">Bắt buộc, 2–150 ký tự</td>
+            </tr>
+
+            <tr>
+              <td style="padding:12px; border-top:1px solid #263550;">description</td>
+              <td style="padding:12px; border-top:1px solid #263550;">String</td>
+              <td style="padding:12px; border-top:1px solid #263550;">Tối đa 1000 ký tự</td>
+            </tr>
+
+            <tr>
+              <td style="padding:12px; border-top:1px solid #263550;">dueDate</td>
+              <td style="padding:12px; border-top:1px solid #263550;">Date</td>
+              <td style="padding:12px; border-top:1px solid #263550;">Bắt buộc</td>
+            </tr>
+
+            <tr>
+              <td style="padding:12px; border-top:1px solid #263550;">priority</td>
+              <td style="padding:12px; border-top:1px solid #263550;">String</td>
+              <td style="padding:12px; border-top:1px solid #263550;">low, medium, high</td>
+            </tr>
+
+            <tr>
+              <td style="padding:12px; border-top:1px solid #263550;">status</td>
+              <td style="padding:12px; border-top:1px solid #263550;">String</td>
+              <td style="padding:12px; border-top:1px solid #263550;">pending, in-progress, completed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Ghi chú:</strong>
+      Các ví dụ JSON trong tài liệu là dữ liệu minh họa.
+      Khi sử dụng thực tế, hãy thay MONGODB_OBJECT_ID bằng ID
+      của công việc đang tồn tại trong cơ sở dữ liệu.
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 TaskFlow Pro · RESTful API Documentation
+    <br>
+    Built with Node.js · Express.js · MongoDB
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const id = button.dataset.copy;
+        const element = document.getElementById(id);
+
+        if (!element) return;
+
+        try {
+          await navigator.clipboard.writeText(element.textContent);
+          button.textContent = 'Đã sao chép!';
+          setTimeout(() => {
+            button.textContent = 'Sao chép';
+          }, 1500);
+        } catch {
+          button.textContent = 'Không thể sao chép';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

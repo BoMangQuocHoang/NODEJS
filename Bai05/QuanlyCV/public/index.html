@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="TaskFlow Pro - Ứng dụng quản lý công việc cá nhân sử dụng Express RESTful API và MongoDB."
+  />
+
+  <title>TaskFlow Pro | Quản lý công việc cá nhân</title>
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="/">
+        <div class="brand-logo">TF</div>
+
+        <div>
+          <div class="brand-title">
+            TaskFlow · Quản lý Công việc
+            <span class="pro-badge">PRO</span>
+          </div>
+
+          <div class="brand-sub">
+            Express RESTful API + MongoDB Atlas / Local
+          </div>
+        </div>
+      </a>
+
+      <div class="header-right">
+
+        <div class="nav-pill">
+          <span class="dot"></span>
+          <span id="connectionStatus">MongoDB Connected</span>
+        </div>
+
+        <!-- Chuyển đổi ngôn ngữ -->
+        <button
+          type="button"
+          class="nav-pill"
+          id="languageToggleBtn"
+          title="Chuyển đổi ngôn ngữ"
+        >
+          EN
+        </button>
+
+        <!-- Chuyển đổi giao diện -->
+        <button
+          type="button"
+          class="nav-pill"
+          id="themeToggleBtn"
+        >
+          Chế độ Tối
+        </button>
+
+        <a
+          class="nav-pill"
+          href="/api"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color:#93c5fd;"
+          id="apiLink"
+        >
+          JSON API (/api)
+        </a>
+
+        <a 
+          class="nav-pill" 
+          href="/docs" 
+          style="color:#a78bfa;">
+          API Documentation
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <!-- ================= THỐNG KÊ ================= -->
+    <section class="analytics-strip">
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label" id="labelTotal">
+            Tổng công việc
+          </div>
+
+          <div class="kpi-value blue" id="statTotal">0</div>
+        </div>
+
+        <span class="kpi-tag">MongoDB</span>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label" id="labelPending">
+            Chờ xử lý
+          </div>
+
+          <div class="kpi-value amber" id="statPending">0</div>
+        </div>
+
+        <span class="kpi-tag">pending</span>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label" id="labelInProgress">
+            Đang làm
+          </div>
+
+          <div class="kpi-value indigo" id="statInProgress">0</div>
+        </div>
+
+        <span class="kpi-tag">in-progress</span>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label" id="labelCompleted">
+            Hoàn thành
+          </div>
+
+          <div class="kpi-value green" id="statCompleted">0</div>
+        </div>
+
+        <span class="kpi-tag">completed</span>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="labelProgress">
+            Tỷ lệ hoàn thành mục tiêu
+          </span>
+
+          <span class="progress-pct" id="progressPct">
+            0%
+          </span>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            id="progressFill"
+            style="width:0%;"
+          ></div>
+        </div>
+
+        <div class="kpi-label" id="progressDetail">
+          0 / 0 công việc đã hoàn thành
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= WORKSPACE ================= -->
+    <div class="workspace-grid">
+
+      <!-- ================= CỘT TRÁI ================= -->
+      <section class="card">
+
+        <span class="eyebrow" id="formModeBadge">
+          THÊM CÔNG VIỆC MỚI
+        </span>
+
+        <h2 class="card-title" id="formTitle">
+          Tạo công việc mới
+        </h2>
+
+        <p class="card-sub" id="formDescription">
+          Lưu trực tiếp vào MongoDB qua RESTful JSON API.
+        </p>
+
+        <!-- FORM CÔNG VIỆC -->
+        <form id="taskForm" novalidate>
+
+          <input type="hidden" id="taskId" />
+
+          <div class="form-group">
+            <label for="title" id="titleLabel">
+              Tiêu đề công việc *
+            </label>
+
+            <input
+              type="text"
+              id="title"
+              placeholder="Ví dụ: Hoàn thành báo cáo Node.js..."
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description" id="descriptionLabel">
+              Mô tả chi tiết
+            </label>
+
+            <textarea
+              id="description"
+              rows="3"
+              maxlength="1000"
+              placeholder="Ghi chú thêm nội dung công việc..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="dueDate" id="dueDateLabel">
+              Thời hạn hoàn thành *
+            </label>
+
+            <input
+              type="date"
+              id="dueDate"
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+
+            <div class="form-group">
+              <label for="priority" id="priorityLabel">
+                Mức độ ưu tiên
+              </label>
+
+              <select id="priority">
+                <option value="high">Cao (high)</option>
+                <option value="medium" selected>
+                  Trung bình (medium)
+                </option>
+                <option value="low">Thấp (low)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="status" id="statusLabel">
+                Trạng thái
+              </label>
+
+              <select id="status">
+                <option value="pending" selected>
+                  Chờ xử lý
+                </option>
+
+                <option value="in-progress">
+                  Đang làm
+                </option>
+
+                <option value="completed">
+                  Hoàn thành
+                </option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="btn-row">
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="submitBtn"
+            >
+              + Lưu vào MongoDB
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-ghost"
+              id="cancelEditBtn"
+              style="display:none;"
+            >
+              Hủy sửa
+            </button>
+
+          </div>
+
+        </form>
+
+        <!-- ================= API CONSOLE ================= -->
+        <div class="api-console">
+
+          <div class="api-console-head">
+            <span id="apiConsoleTitle">
+              Live API Console
+            </span>
+
+            <button
+              type="button"
+              class="api-test-btn"
+              id="testBadApiBtn"
+            >
+              Thử lỗi HTTP 400
+            </button>
+          </div>
+
+          <div
+            class="api-log-list"
+            id="apiLogList"
+          ></div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= CỘT PHẢI ================= -->
+      <section class="card">
+
+        <div class="list-header">
+
+          <div>
+            <span class="eyebrow" id="listEyebrow">
+              DỮ LIỆU TRỰC TIẾP TỪ MONGODB
+            </span>
+
+            <h2
+              class="card-title"
+              style="margin-bottom:0;"
+              id="listTitle"
+            >
+              Không gian Quản lý Công việc
+            </h2>
+          </div>
+
+          <div class="view-controls">
+
+            <div class="view-tabs">
+
+              <button
+                type="button"
+                class="view-tab active"
+                id="viewListBtn"
+              >
+                Danh sách
+              </button>
+
+              <button
+                type="button"
+                class="view-tab"
+                id="viewKanbanBtn"
+              >
+                Bảng Kanban
+              </button>
+
+            </div>
+
+            <span
+              class="kpi-tag"
+              id="showingCount"
+            >
+              0 công việc
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- ================= BỘ LỌC ================= -->
+        <div class="filter-controls">
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm nhanh theo tiêu đề hoặc mô tả..."
+          />
+
+          <select id="filterStatus">
+
+            <option value="">
+              Tất cả trạng thái
+            </option>
+
+            <option value="pending">
+              Chờ xử lý (pending)
+            </option>
+
+            <option value="in-progress">
+              Đang làm (in-progress)
+            </option>
+
+            <option value="completed">
+              Hoàn thành (completed)
+            </option>
+
+          </select>
+
+          <select id="filterPriority">
+
+            <option value="">
+              Tất cả ưu tiên
+            </option>
+
+            <option value="high">
+              Ưu tiên cao (high)
+            </option>
+
+            <option value="medium">
+              Trung bình (medium)
+            </option>
+
+            <option value="low">
+              Thấp (low)
+            </option>
+
+          </select>
+
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="resetFilterBtn"
+          >
+            Làm mới
+          </button>
+
+        </div>
+
+        <!-- DANH SÁCH / KANBAN -->
+        <div id="taskContainer"></div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ================= THÔNG BÁO ================= -->
+  <div
+    class="toast-container"
+    id="toastContainer"
+  ></div>
+
+  <!-- ================= MODAL CHI TIẾT ================= -->
+  <div
+    class="modal-backdrop"
+    id="detailModal"
+  >
+
+    <div class="modal">
+
+      <span class="eyebrow" id="modalEyebrow">
+        CHI TIẾT CÔNG VIỆC · GET /api/tasks/:id
+      </span>
+
+      <h2
+        id="modalTitle"
+        style="margin-bottom:4px;"
+      >
+        Chi tiết công việc
+      </h2>
+
+      <p
+        class="card-sub"
+        id="modalMeta"
+      ></p>
+
+      <pre id="modalJson"></pre>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="closeModalBtn"
+        style="width:100%;"
+      >
+        Đóng cửa sổ
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    &copy; 2026 Bo Mang Quốc Hoàng (CĐ-CNTT18B13)
+    · TaskFlow Pro · Express RESTful API &amp; MongoDB
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script src="/client.js"></script>
+
+</body>
+</html>
