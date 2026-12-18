@@ -325,8 +325,6 @@ Vì MongoDB cục bộ (`127.0.0.1:27017`) chỉ hoạt động trên máy cá n
    ```text
    mongodb+srv://<username>:<password>@<cluster-url>/quanly_congviec?retryWrites=true&w=majority
    ```
-   *(Lưu ý: không công khai mật khẩu thật lên GitHub/README công khai).*
-
 ### 9.2. Cấu hình triển khai trên Vercel
 1. Đẩy mã nguồn lên GitHub (đảm bảo `.gitignore` đã loại trừ `node_modules/` và `.env`).
 2. Đăng nhập [Vercel](https://vercel.com) -> **Add New... -> Project** -> Import repository.
@@ -335,6 +333,6 @@ Vì MongoDB cục bộ (`127.0.0.1:27017`) chỉ hoạt động trên máy cá n
    - **Name:** `MONGODB_URI`
    - **Value:** chuỗi kết nối MongoDB Atlas của bạn.
 5. Nhấn **Deploy** và kiểm tra các đường dẫn sau khi deploy thành công:
-   - **Web Dashboard:** `https://quanlycongviec-kappa.vercel.app/` *(thay bằng domain Vercel thực tế của bạn)*
+   - **Web Dashboard:** `https://quanlycongviec-kappa.vercel.app/` 
    - **API Documentation:** `https://quanlycongviec-kappa.vercel.app/docs`
    - **RESTful API Endpoint:** `https://quanlycongviec-kappa.vercel.app/api/tasks`
