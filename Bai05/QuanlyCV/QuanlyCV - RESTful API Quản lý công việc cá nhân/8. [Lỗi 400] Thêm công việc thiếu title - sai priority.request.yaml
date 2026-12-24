@@ -1,0 +1,15 @@
+$kind: http-request
+name: 8. [Lỗi 400] Thêm công việc thiếu title / sai priority
+url: "{{baseUrl}}/api/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "",
+      "dueDate": "2026-12-22",
+      "priority": "urgent"
+    }
+order: 8000

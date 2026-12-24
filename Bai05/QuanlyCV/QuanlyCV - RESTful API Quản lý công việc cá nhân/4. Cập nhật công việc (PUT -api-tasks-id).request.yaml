@@ -1,0 +1,18 @@
+$kind: http-request
+name: 4. Cập nhật công việc (PUT /api/tasks/:id)
+url: http://localhost:3000/api/tasks/6b249661fe5564eba2cf12ab
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |
+    
+    {
+      "title": "Công việc đã cập nhật",
+      "description": "Đã chỉnh sửa thông tin bằng Postman",
+      "dueDate": "2027-02-20",
+      "priority": "medium",
+      "status": "completed"
+    }
+order: 4000

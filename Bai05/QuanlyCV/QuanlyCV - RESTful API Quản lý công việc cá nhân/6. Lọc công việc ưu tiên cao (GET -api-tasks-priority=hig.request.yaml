@@ -1,0 +1,7 @@
+$kind: http-request
+name: 6. Lọc công việc ưu tiên cao (GET /api/tasks?priority=high)
+url: http://localhost:3000/api/tasks?priority=high
+method: GET
+queryParams:
+  priority: high
+order: 6000

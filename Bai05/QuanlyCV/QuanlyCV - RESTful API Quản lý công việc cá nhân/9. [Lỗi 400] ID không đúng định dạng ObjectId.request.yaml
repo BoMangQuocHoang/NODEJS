@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tasks/id-khong-hop-le"
+method: GET
+order: 9000

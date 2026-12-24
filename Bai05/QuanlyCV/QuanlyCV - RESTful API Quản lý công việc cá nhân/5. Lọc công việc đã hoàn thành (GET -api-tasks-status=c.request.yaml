@@ -1,0 +1,7 @@
+$kind: http-request
+name: 5. Lọc công việc đã hoàn thành (GET /api/tasks?status=completed)
+url: http://localhost:3000/api/tasks?status=completed
+method: GET
+queryParams:
+  status: completed
+order: 5000

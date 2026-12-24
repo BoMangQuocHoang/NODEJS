@@ -1,0 +1,17 @@
+$kind: http-request
+name: 2. Thêm công việc mới (POST /api/tasks - 201)
+url: "{{baseUrl}}/api/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Học kiểm thử API bằng Postman",
+      "description": "Kiểm tra đầy đủ GET, POST, PUT, DELETE và mã trạng thái HTTP.",
+      "dueDate": "2026-12-22",
+      "priority": "high",
+      "status": "pending"
+    }
+order: 2000

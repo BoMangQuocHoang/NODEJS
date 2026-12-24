@@ -1,0 +1,5 @@
+$kind: http-request
+name: 7. Xóa công việc (DELETE /api/tasks/:id)
+url: "{{baseUrl}}/api/tasks/{{taskId}}"
+method: DELETE
+order: 7000
